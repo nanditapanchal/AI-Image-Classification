@@ -1,0 +1,16 @@
+language: python
+python:
+  - "3.8"  
+  
+addons:
+  sonarcloud:
+    organization: "jabertuhin"
+    token:
+      secure: $SONAR_TOKEN
+
+# command to install dependencies
+install:
+  - pip install -r requirements.dev.txt
+# command to run tests
+script:
+  - pytest --cov-report xml --cov=app tests/  
